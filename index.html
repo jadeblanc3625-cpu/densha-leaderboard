@@ -218,7 +218,7 @@
 
     <div class="cta">
       <div class="cta-row">
-        <a class="submit-btn" id="submitBtn" href="#" target="_blank" rel="noopener">🎬 提交我的炫技成绩</a>
+        <a class="submit-btn disabled" id="submitBtn">🎬 已结束</a>
         <a class="ghost-btn" href="points.html">🏅 累计积分榜</a>
       </div>
       <div class="cta-hint">上传未剪辑通关视频（含最终得分画面）· 官方审核后计入排行榜</div>
@@ -263,7 +263,12 @@
 
     // ---- 提交按钮 ----
     const submitBtn = document.getElementById("submitBtn");
-    if(EVENT.formUrl){ submitBtn.href = EVENT.formUrl; }
+    if(EVENT.formUrl){
+      // 第四届开赛改 EVENT 后，这里把按钮从「已结束」恢复成可点击状态
+      submitBtn.classList.remove("disabled");
+      submitBtn.href = EVENT.formUrl;
+      submitBtn.textContent = "🎬 提交我的炫技成绩";
+    }
     else { submitBtn.classList.add("disabled"); submitBtn.textContent = "提交入口暂未开放"; }
 
     // ---- 本届奖励 ----
@@ -341,7 +346,7 @@
         cdEl.innerHTML = "";
         noteEl.innerHTML = '<span class="cd-ended">⛔ 挑战赛已截止，感谢各位炫客大人的参与！</span>';
         submitBtn.classList.add("disabled");
-        submitBtn.textContent = "已结束 · 结算中";
+        submitBtn.textContent = "已结束";
         submitBtn.removeAttribute("href");
         clearInterval(timer);
         return;
