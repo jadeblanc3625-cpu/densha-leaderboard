@@ -39,7 +39,9 @@ const EVENT = {
   ],
 };
 
-// 第三届实时榜单（刚开赛，暂无成绩）。审核通过一位就往下面加一条：
+// 第三届已结算（成绩已归档进 SEASONS）。PLAYERS 保留第三届最终榜单供 index.html 展示。
+// 第四届开赛时：清空这个数组，改上面的 EVENT（title/kicker/stage/deadline/formUrl/rewards）。
+// 审核通过一位就往下面加一条：
 // { name: "玩家名", qq: "10001", score: 1234567, platform: "Steam", video: "https://...", date: "2026-11-01" },
 const PLAYERS = [
   { name: "次元乡的暗黑邪神", qq: "196754453", score: 2326622, platform: "Steam", video: "https://www.bilibili.com/video/BV1Pg4q6LEEM/", date: "2026-11-06" },
@@ -83,6 +85,17 @@ const SEASONS = [
       { name: "Rxy",         qq: "807939420",  score: 2495948, platform: "Steam", video: "",                                             date: "2026-09-07" },
       { name: "阿尔托莉雅",  qq: "515208093",  score: 1583928, platform: "Steam", video: "",                                             date: "2026-09-11" },
       { name: "我变强了！",  qq: "1823004786", score: 357829,  platform: "Steam", video: "",                                             date: "2026-09-11" },
+    ],
+  },
+  {
+    season: 3,
+    title:  "第三届白金挑战赛",
+    stage:  "关西区域 5-2-2 「开战在即」",
+    players: [
+      { name: "子扬",          qq: "2964959443", score: 9145679, platform: "Steam", video: "https://b23.tv/JyL0OM0",                    date: "2026-11-20" },
+      { name: "Bastion0589",   qq: "1971948327", score: 7436505, platform: "Steam", video: "https://www.bilibili.com/video/BV1YqsS6tEyT/", date: "2026-11-18" },
+      { name: "次元乡的暗黑邪神", qq: "196754453",  score: 2326622, platform: "Steam", video: "https://www.bilibili.com/video/BV1Pg4q6LEEM/", date: "2026-11-06" },
+      { name: "我又来了",      qq: "1823004786", score: 382905,  platform: "Steam", video: "",                                               date: "2026-11-16" },
     ],
   },
 ];
